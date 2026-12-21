@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Setor via DANA — Novan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .deposit-page .page-content { padding-top: 37px; }
+    .deposit-intro { margin-bottom: 24px; }
+    .deposit-intro h1 { margin-bottom: 7px; }
+    .deposit-intro .welcome-copy { max-width: 550px; line-height: 1.6; }
+    .deposit-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr); align-items: start; gap: 16px; }
+    .qr-panel, .deposit-form-panel { padding: 21px; }
+    .qr-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .qr-label { display: flex; align-items: center; gap: 8px; color: #536151; font-size: 9px; font-weight: 700; letter-spacing: .8px; }
+    .dana-mark { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 6px; background: #1688ef; color: #fff; font-family: Manrope, sans-serif; font-size: 13px; font-weight: 800; }
+    .qr-merchant { padding: 5px 8px; border: 1px solid #e6eee6; border-radius: 99px; color: #728674; font-size: 7px; font-weight: 700; letter-spacing: .45px; }
+    .qr-image-wrap { width: min(100%, 390px); margin: 18px auto 13px; overflow: hidden; border: 1px solid #edf0eb; border-radius: 9px; background: #f7f7f7; }
+    .qr-image { width: 100%; height: auto; display: block; }
+    .qr-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .qr-actions p { max-width: 245px; margin: 0; color: #91998f; font-size: 8px; line-height: 1.55; }
+    .qr-download { flex: 0 0 auto; }
+    .deposit-form-panel { position: sticky; top: 20px; }
+    .deposit-form-panel h2 { margin: 0 0 7px; font-size: 20px; letter-spacing: -.6px; }
+    .deposit-form-panel .form-description { margin: 0 0 17px; color: #8b9389; font-size: 9px; line-height: 1.6; }
+    .deposit-entry { display: grid; gap: 7px; }
+    .deposit-entry label { margin-top: 4px; color: #626b61; font-size: 9px; font-weight: 600; }
+    .deposit-entry .currency-input { height: 40px; }
+    .deposit-entry .currency-input input { font-size: 12px; }
+    .payment-steps { display: grid; gap: 11px; margin: 18px 0; padding: 15px 0; border-top: 1px solid #eff1ed; border-bottom: 1px solid #eff1ed; list-style: none; counter-reset: steps; }
+    .payment-steps li { display: grid; grid-template-columns: 23px 1fr; align-items: start; gap: 8px; color: #80897e; font-size: 8px; line-height: 1.6; counter-increment: steps; }
+    .payment-steps li::before { content: counter(steps, decimal-leading-zero); color: #43815a; font-size: 8px; font-weight: 700; }
+    .payment-warning { display: flex; gap: 8px; margin: 0; padding: 10px; border-radius: 5px; background: #f8f8f2; color: #858b7b; font-size: 8px; line-height: 1.55; }
+    .payment-warning span { color: #ad9862; }
+    .deposit-submit { width: 100%; min-height: 39px; margin-top: 15px; border: 0; border-radius: 4px; background: #1688ef; color: #fff; font-size: 9px; font-weight: 600; }
+    .deposit-submit:hover { background: #0876d8; }
+    .deposit-submit span { margin-right: 6px; font-size: 13px; }
+    .deposit-confirm-amount { margin: -4px 0 14px; padding: 13px; border: 1px solid #e8eee7; border-radius: 5px; background: #f8faf7; }
+    .deposit-confirm-amount span, .deposit-confirm-amount strong { display: block; }
+    .deposit-confirm-amount span { margin-bottom: 5px; color: #92998f; font-size: 8px; }
+    .deposit-confirm-amount strong { color: #365b42; font-family: Manrope, sans-serif; font-size: 22px; }
+    @media (max-width: 800px) {
+      .deposit-layout { grid-template-columns: 1fr; }
+      .deposit-form-panel { position: static; }
+      .qr-image-wrap { width: min(100%, 350px); }
+    }
+    @media (max-width: 560px) {
+      .deposit-page .page-content { padding: 24px 14px 17px; }
+      .deposit-intro h1 { font-size: 27px; }
+      .qr-panel, .deposit-form-panel { padding: 15px; }
+      .qr-actions { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell deposit-page">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="keuangan.html" aria-label="Novan, ringkasan">
+        <span class="brand-mark" aria-hidden="true">n.</span>
+        <span>novan<span class="brand-period">.</span></span>
+      </a>
+      <div class="side-label">MENU</div>
+      <nav class="side-nav">
+        <a class="nav-link" href="keuangan.html" aria-label="Ringkasan" title="Ringkasan"><span class="nav-icon">◫</span><span class="nav-text">Ringkasan</span></a>
+        <a class="nav-link" href="transaksi.html" aria-label="Transaksi" title="Transaksi"><span class="nav-icon">↕</span><span class="nav-text">Transaksi</span></a>
+        <a class="nav-link active" href="setoran.html" aria-current="page" aria-label="Setor via DANA" title="Setor via DANA"><span class="nav-icon">↗</span><span class="nav-text">Setor via DANA</span></a>
+        <a class="nav-link" href="goals.html" aria-label="Goals/Tujuan" title="Goals/Tujuan"><span class="nav-icon">◎</span><span class="nav-text">Goals/Tujuan</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="side-note">
+        <span class="note-icon">✳</span>
+        <p>Pelan-pelan, keuanganmu jadi lebih tertata.</p>
+        <span class="note-caption">SATU CATATAN SETIAP HARI</span>
+      </div>
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">K</div>
+        <div><strong>Keuanganku</strong><span>Ruang pribadi</span></div>
+        <span class="profile-menu" aria-hidden="true">···</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><a href="keuangan.html">Ruang pribadi</a><span class="crumb-slash">/</span><strong>Setor via DANA</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="todayLabel"></span></div>
+      </header>
+      <div class="page-content">
+        <section class="deposit-intro">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SETORAN QRIS</p>
+          <h1>Setor dana via <span>DANA.</span></h1>
+          <p class="welcome-copy">Pindai QRIS DANA Bisnis untuk melakukan pembayaran. Setelah berhasil, catat setoranmu di bawah.</p>
+        </section>
+
+        <section class="deposit-layout">
+          <article class="panel qr-panel">
+            <div class="qr-panel-top">
+              <div class="qr-label"><span class="dana-mark">D</span> QRIS PEMBAYARAN</div>
+              <span class="qr-merchant">DANA BISNIS</span>
+            </div>
+            <div class="qr-image-wrap">
+              <img class="qr-image" src="dana-qris.jpeg" alt="Kode QRIS DANA Bisnis untuk pembayaran">
+            </div>
+            <div class="qr-actions">
+              <p>Pindai kode QR ini dari aplikasi DANA. Pastikan nama merchant dan nominal sudah sesuai sebelum membayar.</p>
+              <a class="secondary-button qr-download" href="dana-qris.jpeg" download="dana-qris.jpeg">Unduh QR <span>⇩</span></a>
+            </div>
+          </article>
+
+          <aside class="panel deposit-form-panel">
+            <p class="eyebrow small-eyebrow">CATAT SETORAN</p>
+            <h2>Sudah melakukan pembayaran?</h2>
+            <p class="form-description">Masukkan nominal yang benar-benar sudah dibayar. Catatan ini akan masuk sebagai transaksi keluar.</p>
+            <ol class="payment-steps">
+              <li>Buka aplikasi DANA di perangkat lain, lalu pindai QRIS di samping.</li>
+              <li>Masukkan nominal dan periksa detail merchant sebelum membayar.</li>
+              <li>Setelah pembayaran berhasil, isi nominal di bawah untuk mencatatnya.</li>
+            </ol>
+            <form class="deposit-entry" id="depositForm">
+              <label for="depositAmount">Nominal yang dibayar</label>
+              <div class="currency-input"><span>Rp</span><input id="depositAmount" name="amount" type="number" inputmode="numeric" min="1000" step="1000" placeholder="0" required></div>
+              <button class="deposit-submit" type="submit"><span>↗</span> Saya sudah membayar</button>
+            </form>
+            <p class="payment-warning" style="margin-top:13px"><span>ⓘ</span> Pencatatan ini manual dan tidak memverifikasi pembayaran. Jangan mencatat sebelum pembayaran berhasil.</p>
+          </aside>
+        </section>
+        <footer class="page-footer"><span>Novan © <span id="currentYear"></span></span><span>Data tersimpan di perangkat ini <i class="local-dot"></i></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="modal" id="depositDialog" aria-labelledby="depositDialogTitle">
+    <div class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow small-eyebrow">KONFIRMASI SETORAN</p><h2 id="depositDialogTitle">Catat pembayaran?</h2></div><button class="close-button" type="button" id="cancelDeposit" aria-label="Tutup">×</button></div>
+      <p class="confirm-intro">Pastikan pembayaran QRIS sudah berhasil di aplikasi DANA sebelum melanjutkan.</p>
+      <div class="deposit-confirm-amount"><span>Nominal setoran</span><strong id="confirmAmount">Rp0</strong></div>
+      <p class="payment-warning"><span>ⓘ</span> Ini hanya menambahkan catatan transaksi keluar; aplikasi tidak menerima konfirmasi pembayaran otomatis.</p>
+      <div class="modal-actions"><button class="secondary-button" type="button" id="cancelDepositSecondary">Belum membayar</button><button class="primary-button" type="button" id="confirmDeposit">Ya, catat setoran <span>→</span></button></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    "use strict";
+    const STORAGE_KEY = "rapi-finance-transactions-v1";
+    const money = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
+    const depositForm = document.getElementById("depositForm");
+    const depositDialog = document.getElementById("depositDialog");
+    let pendingAmount = null;
+    let toastTimer;
+
+    function localDateString(date = new Date()) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    document.getElementById("todayLabel").textContent = new Intl.DateTimeFormat("id-ID", {
+      weekday: "short", day: "numeric", month: "short",
+    }).format(new Date());
+    document.getElementById("currentYear").textContent = String(new Date().getFullYear());
+
+    depositForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const amount = Number(document.getElementById("depositAmount").value);
+      if (!Number.isSafeInteger(amount) || amount < 1000) {
+        document.getElementById("depositAmount").setCustomValidity("Nominal minimum setoran adalah Rp1.000.");
+        document.getElementById("depositAmount").reportValidity();
+        document.getElementById("depositAmount").setCustomValidity("");
+        return;
+      }
+      pendingAmount = amount;
+      document.getElementById("confirmAmount").textContent = money.format(amount);
+      depositDialog.showModal();
+    });
+
+    function closeDepositDialog() {
+      pendingAmount = null;
+      depositDialog.close();
+    }
+
+    document.getElementById("cancelDeposit").addEventListener("click", closeDepositDialog);
+    document.getElementById("cancelDepositSecondary").addEventListener("click", closeDepositDialog);
+    document.getElementById("confirmDeposit").addEventListener("click", () => {
+      if (pendingAmount === null) return;
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const transactions = saved ? JSON.parse(saved) : [];
+      if (!Array.isArray(transactions)) throw new Error("Data transaksi tersimpan tidak valid.");
+      transactions.push({
+        id: typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
+        name: "Setoran via DANA",
+        amount: pendingAmount,
+        date: localDateString(),
+        category: "DANA QRIS",
+        type: "transfer",
+        createdAt: Date.now(),
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+      pendingAmount = null;
+      depositDialog.close();
+      depositForm.reset();
+      showToast("Setoran dicatat sebagai transaksi keluar.");
+    });
+  </script>
+</body>
+</html>
